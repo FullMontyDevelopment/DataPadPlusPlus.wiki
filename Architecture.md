@@ -1,80 +1,71 @@
 # Architecture
 
-Universality is organized as a modular desktop workstation with clear boundaries between UI, application coordination, shared domain contracts, adapters, and native infrastructure.
+This page is for contributors who want a high-level view of how DataPad++ is assembled. Users should start with the [User Guide](User-Guide).
 
-## UI Layer
+DataPad++ is a desktop datastore workbench with a React UI, a Tauri native host, shared TypeScript contracts, and Rust datastore adapters.
 
-The React workbench owns layout and interaction:
+## Main Layers
 
-- activity bar, sidebar, editor tabs, toolbar, bottom panel, right drawer, and status bar
-- connection and environment editing
-- query editing
-- explorer and structure views
-- result renderers
-- command palette, saved work, lock overlay, and diagnostics surfaces
+### Workbench UI
 
-The UI should respond to adapter capabilities rather than special-casing every engine.
+The UI owns the visible desktop experience:
 
-## Application Layer
+- activity bar
+- Connections panel
+- Library
+- Environments
+- editor tabs
+- query toolbar
+- results panel
+- drawers and dialogs
+- visual query builders
+- datastore-specific result views
 
-The application layer coordinates:
+### Application State
 
-- active connection, environment, and tab selection
-- workspace state transitions
-- environment resolution and variable preview
-- guardrail evaluation
-- saved work updates
-- execution requests
-- diagnostics refresh
-- import/export flows
+Application state coordinates:
 
-In browser preview mode, the runtime client simulates enough behavior for UI iteration. In Tauri mode, it calls native commands.
+- active connection and environment
+- open tabs
+- query execution
+- result history
+- Library items
+- drawer and panel layout
+- safe-edit and operation-preview workflows
 
-## Domain Contracts
+### Shared Contracts
 
-Shared TypeScript contracts under `packages/shared-types` define:
-
-- datastore families and engines
-- connection, auth, and environment profiles
-- adapter capabilities and manifests
-- runtime request and response contracts
-- query tab state and result payloads
-- saved work, diagnostics, guardrails, and workspace snapshots
+Shared contracts define common shapes for connections, environments, query tabs, builders, result payloads, diagnostics, operations, and datastore capabilities.
 
 These contracts keep the UI and native host aligned.
 
-## Adapter Layer
+### Native Host
 
-Rust adapters isolate datastore-specific behavior behind a common contract:
+The Tauri host provides desktop capabilities:
 
-- connection validation
-- metadata exploration
-- query or command execution
-- result normalization
-- operation manifests and operation plans
-- permission inspection
-- diagnostics
-- cancellation and pagination where supported
-
-The adapter registry lets the app discover engine support and maturity from manifests.
-
-## Infrastructure Layer
-
-The Tauri native host provides privileged desktop services:
-
-- command registration and IPC
-- persistence
+- secure persistence
 - secret storage integration
-- local file selection and local database creation
-- encrypted workspace import/export
+- local file access
+- native commands
+- datastore adapter dispatch
+- import/export
+- release packaging support
+
+### Datastore Adapters
+
+Adapters isolate datastore-specific behavior:
+
+- connection testing
+- metadata discovery
+- query execution
+- result normalization
+- safe data edits
 - diagnostics
-- OS integration and release packaging
+- permission inspection
+- guarded operation planning
 
-## Data Flow
+The app should expose features based on what an adapter supports rather than hardcoding every datastore in unrelated UI code.
 
-1. The user selects a connection and environment.
-2. The application layer resolves variables and evaluates guardrails.
-3. The runtime client sends a normalized request to Tauri or browser-preview logic.
-4. The adapter validates the request, performs metadata or execution work, and normalizes the response.
-5. The UI selects result renderers from payload metadata and adapter capabilities.
-6. The user can inspect, page, export, save, or reopen the work.
+## Contributor Principle
+
+Datastore features should feel native to the datastore while still fitting into the same DataPad++ workbench.

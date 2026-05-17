@@ -1,78 +1,87 @@
 # Getting Started
 
-This page covers local setup for contributors and early testers.
+This page is for people who want to use DataPad++, not build it from source.
 
-## Prerequisites
+## 1. Download DataPad++
 
-- Node.js 24+
-- npm 11+
-- Rust stable toolchain
-- Tauri platform prerequisites from the official Tauri docs
-- Docker, if you plan to run datastore fixtures
-- On Windows, Visual Studio C++ desktop workload and the Windows SDK for native Tauri builds
+Open the [DataPad++ Releases page](https://github.com/FullMontyDevelopment/DataPadPlusPlus/releases) and choose the latest release.
 
-## Install
+Look for platform-specific assets:
 
-From the repository root:
+- Windows: `.exe` installer or `.msi` installer.
+- Linux: `.deb`, `.rpm`, or AppImage.
+- macOS Apple Silicon: `.dmg` or app bundle artifact.
 
-```bash
-npm install
-```
+GitHub also shows automatic files named "Source code (zip)" and "Source code (tar.gz)". Those are only source archives. They are not the desktop app installers.
 
-## Run The Desktop App
+## 2. Install And Launch
 
-```bash
-npm run tauri:dev
-```
+Install the artifact for your platform, then open DataPad++.
 
-This starts the Vite frontend and launches the Tauri desktop shell.
+On first launch, you should see the workbench with the Connections area available from the left activity bar.
 
-## Run The Frontend Preview
+If the app opens without any connections, start by creating one connection profile.
 
-```bash
-npm run dev
-```
+## 3. Create Your First Connection
 
-The preview runs at `http://127.0.0.1:1420`. It is useful for UI iteration and browser-based preview state, but it does not provide every native desktop capability.
+1. Open **Connections** from the left activity bar.
+2. Choose **Create Connection**.
+3. Select the datastore type, such as SQLite, MongoDB, PostgreSQL, Redis, or SQL Server.
+4. Choose the connection method.
+   - For local files, choose or create the file path.
+   - For server databases, enter host, port, database, and credentials.
+   - For engines that support it, paste a connection string.
+5. Choose **Test Connection**.
+6. If the test succeeds, choose **Save**.
 
-## Build
+DataPad++ does not add a new connection until you explicitly save it.
 
-```bash
-npm run build
-npm run tauri:build
-```
+## 4. Explore The Datastore
 
-## Validate The Workspace
+After saving a connection:
 
-```bash
-npm run check
-npm run check:native
-npm run check:all
-```
+1. Right-click the connection and choose **Open Explorer**, or double-click it where Explorer is supported.
+2. Browse the datastore tree.
+3. Expand tables, collections, key groups, indexes, or other objects depending on the datastore.
+4. Use right-click actions on objects to open scoped query tabs.
 
-`npm run check` covers lint, tests, and frontend build. `npm run check:native` covers Rust formatting, check, tests, and clippy. `npm run check:all` runs both sets.
+## 5. Open A Query
 
-## Fixtures
+Open a query from a connection or from a specific object.
 
-Fixture commands use Docker Compose and seed scripts under `tests/fixtures`.
+Examples:
 
-```bash
-npm run fixtures:up
-npm run fixtures:seed
-npm run fixtures:down
-```
+- Right-click a SQL table and open a query for that table.
+- Open a MongoDB collection into the Mongo find builder.
+- Open a Redis connection into the Redis key browser.
+- Open a search index into the search query experience.
 
-Expanded fixture commands:
+The query tab appears in the main editor area. If the datastore has a visual builder, use the toolbar to switch between Builder, Raw, or both side by side.
 
-```bash
-npm run fixtures:up:profile
-npm run fixtures:up:all
-npm run fixtures:seed:all
-```
+## 6. Review Results
 
-## Common Setup Notes
+Results appear in the bottom panel.
 
-- If native builds fail on Windows, confirm the Visual Studio C++ desktop workload and Windows SDK are installed.
-- If Linux Tauri builds fail, install the WebKitGTK and desktop integration packages required by Tauri.
-- If fixture tests cannot connect, confirm Docker is running and ports from `tests/fixtures/docker-compose.yml` are not already in use.
-- If frontend preview behavior differs from the desktop app, check whether the command depends on Tauri IPC or native desktop services.
+Use the tabs there to switch between:
+
+- Results
+- Messages
+- Query History
+- Details
+
+The available result views depend on the datastore and the query result. SQL data usually appears as a table. MongoDB and JSON-like payloads appear as expandable document rows. Redis keys appear in a type-aware key-value view.
+
+## 7. Save Useful Work
+
+When you save a query or script, DataPad++ can save it to:
+
+- the built-in **Library**
+- a local file on your machine
+
+The Library supports folders, nested folders, recents, environment inheritance, and saved queries or notes.
+
+## 8. Use Read-Only For Production First
+
+When connecting to important systems, start with a read-only connection profile. DataPad++ includes safety prompts, but read-only is the clearest way to prevent accidental writes while you are learning the app.
+
+See [Safety Guide](Safety-Guide) for details.

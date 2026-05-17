@@ -1,38 +1,37 @@
 # Testing
 
-Testing is a product feature for Universality because datastore access, secret handling, and production safeguards are high-trust workflows.
+Testing matters because DataPad++ works with credentials, live data, and potentially risky operations.
 
-## Unit Tests
+## User-Facing Areas To Test
 
-Unit tests should cover:
+Important user workflows include:
 
-- environment variable resolution
-- workspace snapshot migration
-- capability-driven UI selection
-- query tab and saved work helpers
-- guardrail decisions
-- result renderer selection
-- theme and layout state behavior
+- creating and testing connections
+- switching connection methods
+- opening Explorer
+- opening scoped query tabs
+- using visual builders
+- running raw queries
+- inspecting results
+- dragging document fields into builders
+- saving to the Library
+- moving Library folders and files
+- editing values safely
+- confirming or blocking risky operations
+- downloading and launching release artifacts
+
+## Local Checks
 
 Run:
 
 ```bash
 npm run test
-```
-
-## Frontend Quality
-
-Run:
-
-```bash
 npm run lint
 npm run build
 npm run check
 ```
 
-`npm run check` runs lint, tests, and frontend build.
-
-## Rust Checks
+## Native Checks
 
 Run:
 
@@ -44,11 +43,9 @@ npm run rust:clippy
 npm run check:native
 ```
 
-Adapter contract tests should verify manifests, operation ids, required capabilities, permission surfaces, diagnostics, preview-only behavior, safe validation before network access, and normalized result payloads.
-
 ## Fixture Tests
 
-Fixture-backed tests use Docker services for local datastore coverage. Typical flow:
+Fixture-backed tests use Docker.
 
 ```bash
 npm run fixtures:up
@@ -57,29 +54,26 @@ npm run rust:test
 npm run fixtures:down
 ```
 
-Some integration tests use environment variables such as `UNIVERSALITY_FIXTURE_RUN` and datastore-specific host, port, database, user, and password values.
+Use optional fixture profiles for broader datastore coverage.
 
-## Desktop E2E
+## Release Checks
 
-Desktop e2e tests use Tauri driver and WebDriverIO.
+Before publishing a release:
 
-```bash
-npm run e2e:desktop
-npm run check:e2e
-```
+- verify the release workflow completed
+- confirm installer assets exist, not only source-code archives
+- download at least one platform artifact
+- install or launch it
+- create or open a connection
+- run a simple query
+- confirm the app version matches the release
 
-E2E scenarios should cover connection creation, explorer loading, structure views, query execution, result rendering, saved work, diagnostics, import/export, and guardrail confirmation paths.
+## Safety Tests
 
-## CI Gates
+Safety behavior should cover:
 
-Pull requests should keep these gates healthy:
-
-- lint
-- unit tests
-- frontend build
-- Rust formatting
-- Rust check
-- Rust tests
-- Rust clippy
-- adapter integration fixtures
-- desktop e2e where platform support is available
+- read-only connections blocking writes
+- production environments requiring confirmation
+- disabled actions explaining why they are disabled
+- destructive operations previewing before execution
+- secrets not appearing in logs or plain exports

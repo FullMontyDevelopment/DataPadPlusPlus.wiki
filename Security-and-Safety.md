@@ -1,51 +1,66 @@
 # Security And Safety
 
-Universality is built for workflows that may touch live credentials and important systems. Security and safety are part of the product architecture, not follow-up polish.
+This page is a contributor-oriented companion to the [Safety Guide](Safety-Guide). Users should start with the Safety Guide first.
 
-## Secret Handling
+DataPad++ handles connection details, local workspace data, and potentially sensitive query results. Security and safety should stay visible in the product, not hidden in implementation details.
 
-Preferred behavior:
+## User-Facing Principles
 
-- store secret values in the OS credential store or keychain where available
-- keep only secret references in normal workspace persistence
-- redact secret values in logs, previews, diagnostics, and exports by default
-- require explicit user intent before exporting anything sensitive
+- Make the active environment visible.
+- Make read-only state obvious.
+- Explain disabled actions.
+- Preview destructive or administrative operations.
+- Redact secrets in logs, messages, diagnostics, and exports.
+- Avoid writing raw secrets to workspace files.
+- Keep production workflows slower and more deliberate than local workflows.
 
-## Environment Risk
+## Secrets
 
-Environments carry visible risk context:
+Connection secrets should use desktop-safe storage where available.
 
-- local and development environments use normal workflow defaults
-- QA, UAT, and staging environments can increase awareness
-- production environments should use persistent warning state, stricter confirmation, and safe mode where appropriate
+Normal workspace data should store references or non-secret metadata, not raw passwords, tokens, private keys, or connection strings containing credentials.
 
-The active environment should remain visible across connection, explorer, editor, result, and diagnostics surfaces.
+## Environments
 
-## Guardrails
+Environments should carry risk context such as Local, QA, Stage, or Production.
 
-Guardrails are policy-driven and connection-aware:
+High-risk environments should support stronger prompts and safe-mode behavior.
 
-- read-only profiles block writes before execution
-- high-risk environments can require confirmation
-- destructive-looking queries and admin operations surface warnings or block
-- unresolved variables prevent unsafe connection and execution paths
-- large results and long-running operations should warn, page, stream, or provide cancellation where supported
-- preview-only adapter operations should identify themselves clearly
+## Read-Only Mode
 
-## Desktop Protection
+Read-only connections must block writes before execution.
 
-The desktop layer is expected to support:
+This includes query execution, data edits, object actions, and operation execution paths.
 
-- local workspace locking
-- optional OS credential integration
-- encrypted workspace bundles
-- privileged native operations behind Tauri commands
-- clear separation between UI code and native services
+## Guarded Operations
 
-## Production Caution
+Dangerous actions should use operation previews.
 
-Universality is early-stage. Use read-only profiles for production systems unless you are deliberately testing guarded mutation workflows. Review generated operation plans and warnings before running queries against important data.
+A good preview shows:
 
-## Tracked Dependency Note
+- what will run
+- which object is affected
+- whether the action is destructive
+- required permissions
+- environment and read-only status
+- confirmation text where needed
 
-The repository tracks a moderate `dompurify` advisory through the Monaco editor dependency chain. The project should wait for a compatible upstream Monaco fix instead of using forced audit changes that downgrade or destabilize the editor stack.
+## Safe Live Edits
+
+Live edits are acceptable only when the target is clear.
+
+Examples:
+
+- SQL rows require table and primary-key context.
+- MongoDB documents require collection and document id.
+- Redis key edits require an exact key.
+- DynamoDB items require complete key conditions.
+- Cassandra row edits require complete primary-key conditions.
+
+If identity is incomplete, disable the action or return a preview plan.
+
+## Reporting Security Issues
+
+Do not include secrets, production connection strings, raw customer data, or private screenshots in public issues.
+
+If a sensitive security issue is discovered, contact the repository owner privately rather than opening a public issue with exploit details.

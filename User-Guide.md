@@ -1,67 +1,124 @@
 # User Guide
 
-Universality presents datastore work as a desktop workbench: connections, environments, explorer views, query tabs, results, saved work, and diagnostics live together.
+DataPad++ is organized like a desktop workbench. You connect to datastores, explore objects, open query tabs, inspect results, and save useful work.
+
+## The Main Workflow
+
+1. **Create a connection** for the datastore you want to use.
+2. **Choose an environment** if you need Local, QA, Stage, or Production context.
+3. **Explore objects** in the connection tree or Explorer tab.
+4. **Open a query** from a connection, table, collection, key group, index, or other object.
+5. **Run the query or use the visual builder**.
+6. **Review results** in the bottom panel.
+7. **Save useful work** into the Library or to a local file.
+
+## Main Areas Of The App
+
+- **Activity bar**: the vertical bar on the left. It opens areas such as Connections, Library, Environments, and Settings.
+- **Connections panel**: where saved datastore profiles are listed and grouped.
+- **Editor tabs**: the main area where query tabs, explorer tabs, and other work tabs open.
+- **Query toolbar**: contains Run, layout controls, builder/raw toggles, and datastore-specific query actions.
+- **Results panel**: the bottom area for results, messages, query history, and details.
+- **Library**: the place to save queries, scripts, snippets, notes, bookmarks, and snapshots.
+- **Drawers and dialogs**: forms for editing connections, environments, save destinations, and operation previews.
+
+See [UI Tour](UI-Tour) for a more detailed visual walkthrough.
 
 ## Connections
 
-Connection profiles describe where and how Universality should reach a datastore. Profiles include engine, family, host, port, database, connection mode, tags, read-only mode, notes, and authentication metadata.
+A connection profile tells DataPad++ how to reach a datastore.
 
-Secrets should be stored through the desktop secret path where available. Regular workspace state should keep secret references rather than raw secret values.
+Depending on the datastore, a connection may use:
+
+- a local file path
+- host and port
+- database or keyspace name
+- username and password
+- a connection string
+- cloud or SDK settings
+
+Connections can be marked read-only. This is recommended for production or any system where accidental writes would be costly.
 
 ## Environments
 
-Environments let a connection behave differently in local, QA, staging, and production contexts. They can hold variables, inherit from another environment, mark sensitive keys, and apply risk settings.
+Environments add context. They can represent Local, Dev, QA, Stage, Production, or any grouping that matters to you.
 
-Important environment fields:
+An environment can provide:
 
-- risk: `low`, `medium`, `high`, or `critical`
-- safe mode: applies stricter behavior to risky workflows
-- confirmation requirement: asks for explicit confirmation before sensitive actions
-- sensitive keys: redact selected values in previews and exports
+- a color
+- a risk level
+- variables
+- confirmation rules
+- safe-mode behavior
+
+The environment is also used by the Library. A folder can define an environment, and child items inherit the nearest environment unless they override it.
 
 ## Query Tabs
 
-Query tabs are tied to a connection and environment. Universality chooses editor labels and query language from the active datastore family. Tabs can be renamed, saved, reopened from saved work, and recovered after close.
+Query tabs are opened explicitly. Selecting a connection should not automatically open a query.
 
-Execution can run the whole tab, selected text, or an explain-style mode where the adapter supports it.
+Depending on the datastore, a query tab may show:
 
-## Explorer And Structure Views
+- a raw text editor
+- a visual query builder
+- a Redis key browser
+- an Explorer view
+- a split builder and raw editor
 
-The explorer presents metadata in a family-aware way. SQL engines expose schemas, tables, views, functions, indexes, and similar objects. Document stores expose databases, collections, indexes, and sample-oriented structures. Key-value stores expose key browser and diagnostic surfaces where available.
+If a tab can be saved and has unsaved changes, the tab shows a change indicator. Tabs that cannot be saved, such as Explorer tabs, should not show that change indicator.
 
-The structure view gives a higher-level map of objects, relationships, groups, metrics, and inferred links. It is driven by normalized adapter responses rather than UI-specific datastore branches.
+## Visual Builders
+
+Builders help create valid queries without typing every detail manually.
+
+Examples:
+
+- MongoDB find builder
+- SQL SELECT builder
+- DynamoDB key-condition builder
+- Cassandra partition-key builder
+- Elasticsearch/OpenSearch query builder
+- Redis/Valkey key browser
+
+When both builder and raw query are visible, changing the builder updates the raw query immediately.
 
 ## Results
 
-Adapters normalize responses into renderer-friendly payloads. Supported renderer types include:
+The Results panel adapts to the data shape.
 
-- table
-- JSON and document
-- key-value
-- raw text
-- schema
-- graph
-- chart and series
-- diff
-- plan, profile, metrics, and cost estimate
-- search hits
+- SQL and table-like results use a grid.
+- MongoDB and JSON-like results use expandable document rows.
+- Redis and Valkey keys use a type-aware key-value view.
+- Search results can show hits, source payloads, and aggregations.
+- Raw and JSON views are available when you need the original payload.
 
-Large results should be paged or streamed where supported. Result surfaces preserve notices, duration, truncation, row-limit, and continuation metadata.
+See [Results And Editing](Results-and-Editing) for details.
 
-## Saved Work
+## Saving Work
 
-Saved work stores reusable queries, templates, snippets, snapshots, investigation packs, bookmarks, and notes. A saved query can reopen into a tab, and edited saved queries prompt before closing so changes are not lost accidentally.
+Use the Library for work you want to keep inside the DataPad++ workspace. Use local files when you want a query or script saved somewhere on your machine.
 
-## Guardrails
+The Library can hold:
 
-Guardrails protect high-trust workflows:
+- queries
+- scripts
+- snippets
+- notes
+- bookmarks
+- snapshots
 
-- read-only profiles block writes before execution
-- higher-risk environments can require confirmation
-- destructive-looking statements can be blocked or warned
-- unresolved variables prevent unsafe connection or execution paths
-- preview-only adapter operations identify themselves before mutation
+See [Library](Library) for the full workflow.
 
-## Lock, Import, Export, And Diagnostics
+## Safety
 
-The workspace can be locked from the desktop shell. Import/export uses encrypted Universality bundle payloads. Diagnostics summarize runtime, platform, app version, counts, warnings, and adapter health signals without intentionally exposing secrets.
+DataPad++ tries to make risky actions clear before they happen.
+
+You may see:
+
+- disabled actions when the connection is read-only
+- confirmation prompts for production-like environments
+- operation previews before admin or destructive work
+- warnings when an action might scan or modify a lot of data
+- messages explaining why an action is not available
+
+See [Safety Guide](Safety-Guide) before using DataPad++ against production systems.

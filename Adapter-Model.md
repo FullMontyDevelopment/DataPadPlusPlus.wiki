@@ -1,72 +1,51 @@
 # Adapter Model
 
-Universality uses a capability-driven adapter model. The desktop shell should not need to know every detail of every engine. Instead, each adapter declares what it supports and returns normalized results.
+This page is for contributors. Users do not need to understand the adapter model to use DataPad++.
 
-## Adapter Manifest
+DataPad++ uses datastore adapters so each engine can behave in the way users expect.
 
-An adapter manifest includes:
+## What An Adapter Provides
 
-- id
-- engine
-- family
-- label
-- maturity: `mvp`, `beta`, or `planned`
-- capabilities
-- default query language
-- optional local database metadata
+An adapter can provide:
 
-The UI uses the manifest to decide which controls, explorer surfaces, renderers, and actions should be available.
+- connection testing
+- object browsing
+- query execution
+- visual builder support
+- result rendering hints
+- safe editing support
+- diagnostics
+- permissions
+- operation previews
 
-## Capabilities
+## Why This Matters
 
-Capabilities describe supported behavior such as:
+Different datastores have different natural workflows.
 
-- SQL editor
-- document view
-- key browser
-- schema browser
-- graph view
-- time-series charting
-- explain plan
-- query profile
-- metrics collection
-- query cancellation
-- local database creation
-- import/export
-- backup/restore
-- permission inspection
-- cloud IAM
-- cost estimation
+Examples:
 
-Adapters should only advertise capabilities that are backed by an operation, explorer surface, diagnostic response, renderer, or testable behavior.
+- SQL users expect schemas, tables, views, SQL editors, and execution plans.
+- MongoDB users expect databases, collections, documents, indexes, and aggregation-style workflows.
+- Redis users expect key scanning, key types, TTLs, and type-aware value editing.
+- Search users expect indexes, mappings, query DSL, hits, highlights, and aggregations.
+- Cassandra users expect keyspaces, tables, and partition-key-first querying.
 
-## Result Normalization
+Adapters let the UI expose those differences without turning the whole app into datastore-specific code.
 
-Adapters return normalized payloads so the workbench can render different engines consistently. Payload types include table, JSON, document, key-value, raw, schema, graph, chart, diff, plan, metrics, series, search hits, profile, and cost estimate.
+## Maturity
 
-## Operation Model
+Datastore support may be:
 
-Adapters expose a typed operation layer for workflows beyond free-form query execution. An operation manifest describes:
+- strong enough for regular workflows
+- beta or preview
+- read-oriented
+- fixture-backed
+- roadmap-only
 
-- operation id and label
-- engine and family
-- object scope
-- risk level
-- required capabilities
-- supported renderers
-- confirmation requirements
-- whether the operation is preview-only
+Public docs should be honest about the state of each datastore experience.
 
-An operation plan describes the generated request, destructive status, estimated cost or scan impact, required permissions, confirmation text, and warnings.
+## Safety
 
-## Permissions And Diagnostics
+Adapters should only enable writes when they can identify the target safely.
 
-Permission inspection should explain effective roles, privileges, IAM signals, unavailable actions, and warnings. Diagnostics should surface plans, profiles, metrics, query history, cost estimates, and adapter warnings where an engine can provide them.
-
-## Maturity Levels
-
-- `mvp`: actively targeted for the first strong end-to-end workflows.
-- `beta`: contract, preview, diagnostic, or partial live support is present while behavior is hardened.
-- `planned`: acknowledged in roadmap but not yet promoted to a concrete adapter surface.
-
-The public repository currently avoids presenting beta adapters as fully production-ready integrations.
+Destructive and administrative operations should be previewed before execution.
