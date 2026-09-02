@@ -1,55 +1,32 @@
 # DataPad++ Wiki
 
-DataPad++ is a desktop workspace for exploring, querying, inspecting, and safely working with data across many datastore types.
+**All Data. One Pad.** DataPad++ is a desktop workbench for people who are tired of managing separate IDEs and shallow editor extensions for SQL, document, key-value, search, graph, time-series, and analytical datastores.
 
-It is built for people who move between SQL databases, MongoDB, Redis, search engines, cloud-style datastores, and local database files. Instead of learning a different tool for every datastore, DataPad++ gives you one local workbench with connections, environments, query tabs, visual builders, rich results, a Library, and safety prompts.
+> **Pre-release software — do not use for production workloads.** Features, workspace formats, and behavior may change. Unknown defects may cause incorrect operations, service disruption, or data loss. Begin with disposable, local, or read-only systems and keep independent backups.
 
-## Start Here
+![DataPad++ workbench](https://raw.githubusercontent.com/FullMontyDevelopment/DataPadPlusPlus/main/apps/site/public/screenshots/hero-workbench.png)
 
-- [Getting Started](Getting-Started) - download, install, launch, and create your first connection.
-- [UI Tour](UI-Tour) - learn the main areas of the app.
-- [User Guide](User-Guide) - overview of the everyday workflow.
-- [Connections And Environments](Connections-and-Environments) - manage datastore profiles and target environments.
-- [Exploring And Querying](Exploring-and-Querying) - browse objects, open query tabs, use builders, and run queries.
-- [Results And Editing](Results-and-Editing) - work with tables, documents, key-value results, JSON, raw payloads, history, and safe edits.
-- [Library](Library) - save queries, scripts, notes, snippets, snapshots, and folders.
-- [Redis Key Browser](Redis-Key-Browser) - use the Redis/Valkey native key browser.
-- [Safety Guide](Safety-Guide) - understand read-only profiles, production environments, confirmations, and guarded operations.
-- [Releases And Downloads](Releases-and-Downloads) - find the correct installer artifacts on GitHub releases.
+## Start With A Task
 
-## What DataPad++ Can Do
+- [Install and start safely](Getting-Started)
+- [Tour the workbench](UI-Tour)
+- [Create connections and environments](Connections-and-Environments)
+- [Switch, import, export, and back up workspaces](Workspaces-and-Backups)
+- [Explore objects and write queries](Exploring-and-Querying)
+- [Build typed visual queries](Query-Builders)
+- [Inspect results and edit safely](Results-and-Editing)
+- [Inspect complete Redis/Valkey values](Redis-Key-Browser)
+- [Import, export, back up, or restore datastore data](Datastore-Transfers)
+- [Navigate large Oracle schemas](Oracle-Explorer)
+- [Move tabs between windows](Multi-window-Tabs)
+- [Understand the safety boundary](Safety-Guide)
 
-- Connect to many datastore families from one desktop app.
-- Browse datastore-specific objects before writing a query.
-- Open scoped query tabs from tables, collections, keys, indexes, and other objects.
-- Use raw query editors or visual builders where they make sense.
-- Inspect results in table, document, JSON, key-value, search, raw, history, and details views.
-- Drag document fields into query builders.
-- Save reusable work in a nested Library.
-- Associate work with environments such as Local, QA, Stage, and Production.
-- Use safety prompts for risky changes.
-- Inspect engine-specific diagnostics where supported.
+The complete, canonical user guides live at [datapad-plus-plus.org/docs](https://datapad-plus-plus.org/docs). This Wiki is the concise onboarding and contributor companion.
 
-## Current Focus
+## Product Links
 
-The main product focus is:
-
-- PostgreSQL
-- CockroachDB
-- SQL Server and Azure SQL
-- MySQL
-- MariaDB
-- SQLite
-- MongoDB
-- Redis and Valkey
-- Elasticsearch and OpenSearch
-- DynamoDB
-- Cassandra
-
-Additional datastore families are on the roadmap and may appear as beta, preview, fixture-backed, or read-oriented experiences.
-
-## Repository
-
-- Main repo: [FullMontyDevelopment/DataPadPlusPlus](https://github.com/FullMontyDevelopment/DataPadPlusPlus)
-- README: [README.md](https://github.com/FullMontyDevelopment/DataPadPlusPlus#readme)
-- Releases: [GitHub Releases](https://github.com/FullMontyDevelopment/DataPadPlusPlus/releases)
+- [Website](https://datapad-plus-plus.org/)
+- [Documentation](https://datapad-plus-plus.org/docs)
+- [Datastore-specific coverage](https://datapad-plus-plus.org/docs/datastores)
+- [Downloads](https://datapad-plus-plus.org/download)
+- [Repository](https://github.com/FullMontyDevelopment/DataPadPlusPlus)

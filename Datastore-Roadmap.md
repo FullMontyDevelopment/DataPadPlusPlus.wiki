@@ -2,6 +2,8 @@
 
 DataPad++ is growing toward a broad multi-datastore desktop workbench.
 
+Current evidence and engineering history live in the repository's [datastore readiness reference](https://github.com/FullMontyDevelopment/DataPadPlusPlus/blob/main/docs/architecture/datastore-readiness.md) and [completion tracker](https://github.com/FullMontyDevelopment/DataPadPlusPlus/blob/main/docs/architecture/native-completion-tracker.md). User-facing action availability is documented at [datapad-plus-plus.org/docs/datastores](https://datapad-plus-plus.org/docs/datastores).
+
 The guiding idea is that each datastore should feel like itself. SQL should feel like SQL. MongoDB should feel document-first. Redis should feel key-first. Search engines should feel search-first.
 
 ## Main Completion Focus

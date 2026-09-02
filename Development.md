@@ -4,6 +4,8 @@ This page is for contributors who want to build DataPad++ from source.
 
 Most users should start with [Getting Started](Getting-Started) and download a release.
 
+The maintained contributor instructions are [CONTRIBUTING.md](https://github.com/FullMontyDevelopment/DataPadPlusPlus/blob/main/CONTRIBUTING.md) and [docs/contributing/development.md](https://github.com/FullMontyDevelopment/DataPadPlusPlus/blob/main/docs/contributing/development.md).
+
 ## Repository Layout
 
 ```text

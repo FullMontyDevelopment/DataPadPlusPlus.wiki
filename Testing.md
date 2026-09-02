@@ -2,6 +2,8 @@
 
 Testing matters because DataPad++ works with credentials, live data, and potentially risky operations.
 
+The maintained test contract is [docs/testing/strategy.md](https://github.com/FullMontyDevelopment/DataPadPlusPlus/blob/main/docs/testing/strategy.md).
+
 ## User-Facing Areas To Test
 
 Important user workflows include:

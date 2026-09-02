@@ -2,6 +2,8 @@
 
 This page is for contributors who want a high-level view of how DataPad++ is assembled. Users should start with the [User Guide](User-Guide).
 
+The maintained architecture reference is [docs/architecture/overview.md](https://github.com/FullMontyDevelopment/DataPadPlusPlus/blob/main/docs/architecture/overview.md).
+
 DataPad++ is a desktop datastore workbench with a React UI, a Tauri native host, shared TypeScript contracts, and Rust datastore adapters.
 
 ## Main Layers

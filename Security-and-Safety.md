@@ -2,6 +2,8 @@
 
 This page is a contributor-oriented companion to the [Safety Guide](Safety-Guide). Users should start with the Safety Guide first.
 
+The maintained repository contract is [docs/architecture/security-and-safety.md](https://github.com/FullMontyDevelopment/DataPadPlusPlus/blob/main/docs/architecture/security-and-safety.md). DataPad++ remains pre-release and is not suitable for production workloads.
+
 DataPad++ handles connection details, local workspace data, and potentially sensitive query results. Security and safety should stay visible in the product, not hidden in implementation details.
 
 ## User-Facing Principles

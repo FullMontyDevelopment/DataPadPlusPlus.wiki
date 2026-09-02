@@ -2,6 +2,8 @@
 
 This page is for contributors. Users do not need to understand the adapter model to use DataPad++.
 
+The maintained adapter contract is [docs/architecture/adapter-model.md](https://github.com/FullMontyDevelopment/DataPadPlusPlus/blob/main/docs/architecture/adapter-model.md).
+
 DataPad++ uses datastore adapters so each engine can behave in the way users expect.
 
 ## What An Adapter Provides

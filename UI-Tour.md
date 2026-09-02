@@ -1,114 +1,13 @@
 # UI Tour
 
-This page walks through the main areas of the DataPad++ interface.
+![Library, environments, tabs, and results](https://raw.githubusercontent.com/FullMontyDevelopment/DataPadPlusPlus/main/apps/site/public/screenshots/library-environments.png)
 
-## Activity Bar
+- **Activity bar:** switches application-level areas and optional plugins.
+- **Library and Explorer:** organize connections/saved work and browse datastore-native objects. Context menus stay inside the window and scroll when the action list is taller than the viewport.
+- **Query tabs:** preserve their own connection, environment, database/schema or object target, drafts, result renderer, and pin state. The environment accent remains visible while inactive.
+- **Query toolbar:** exposes Run, Count, Explain/Profile, builder/raw modes, database/schema selectors, save, and datastore-specific actions as supported.
+- **Results:** shows grids, documents, key-value structures, search hits, plans, metrics, text, raw payloads, messages, history, and details.
+- **Drawers and dialogs:** handle connection forms, workspace transfer, datastore transfer, previews, and confirmations without losing the underlying tab.
+- **Detached editor windows:** optional experimental windows contain working tabs and results while the main window retains Explorer and administration.
 
-The activity bar is the vertical strip on the left side of the app.
-
-Use it to switch between major areas:
-
-- **Connections**: create, edit, test, group, and open datastore connections.
-- **Library**: save and organize queries, scripts, notes, snippets, bookmarks, and snapshots.
-- **Environments**: manage Local, QA, Stage, Production, and other environment profiles.
-- **Settings**: configure app-level preferences.
-
-Some features are opened from context menus rather than permanent activity-bar buttons. For example, Explorer opens from a connection or object instead of taking a permanent top-level slot.
-
-## Connections Panel
-
-The Connections panel lists saved datastore profiles.
-
-From here you can:
-
-- search connections
-- group by environment, type, or no grouping
-- expand a connection to see datastore-specific child items
-- right-click a connection for actions
-- open a new query
-- open Explorer
-- edit the connection
-- refresh object lists
-
-Child items should use a hand cursor and subtle hover styling when they can open a scoped query.
-
-## Editor Tabs
-
-The central work area uses tabs.
-
-Tabs can represent:
-
-- raw query editors
-- visual query builders
-- Explorer views
-- Redis key browser views
-- Library items
-
-Tabs may show icons for the datastore type and state indicators for running, error, or unsaved changes.
-
-## Query Toolbar
-
-The toolbar above a query tab contains common actions.
-
-Typical actions include:
-
-- Run
-- stop or cancel where supported
-- switch between builder and raw query views
-- switch between Redis key browser and Redis console
-- save the tab
-- open contextual settings or details
-
-For builder-capable tabs, the toolbar can show:
-
-- Builder and Raw
-- Builder only
-- Raw only
-
-For datastores without a builder, the toolbar stays focused on the raw editor.
-
-## Explorer Tabs
-
-Explorer tabs show datastore metadata in the main editor area. They should behave like other work tabs, but they are not saveable.
-
-Use Explorer to inspect objects before querying them. Select an object to see available actions, or use right-click menus for more options.
-
-## Results Panel
-
-The bottom panel contains:
-
-- **Results**: the main data result.
-- **Messages**: errors, warnings, notices, and runtime messages.
-- **Query History**: recent executions for the current tab.
-- **Details**: extra metadata and diagnostics.
-
-The results footer shows concise status such as document count and runtime.
-
-## Right-Side Drawers And Dialogs
-
-DataPad++ uses drawers and dialogs for tasks that need forms or previews:
-
-- editing a connection
-- creating or cloning an environment
-- choosing a save destination
-- previewing an operation
-- confirming a risky action
-
-Opening a query should not automatically open the connection profile drawer. Connection editing is an explicit action.
-
-## Context Menus
-
-Right-click menus are important in DataPad++.
-
-Use them on:
-
-- connections
-- tables
-- views
-- collections
-- Redis keys
-- Library folders and files
-- result fields
-- query tabs
-
-Menus should only show actions that make sense for the selected item.
+Complete guides: [Documentation](https://datapad-plus-plus.org/docs) and [Features](https://datapad-plus-plus.org/features)
